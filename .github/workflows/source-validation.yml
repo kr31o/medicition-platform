@@ -1,0 +1,32 @@
+name: Source validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Parse tracked Python source
+        run: |
+          python - <<'PY'
+          import ast, pathlib, subprocess
+          paths = subprocess.check_output(['git', 'ls-files', '-z', '*.py']).decode().split('\0')
+          for name in filter(None, paths):
+              ast.parse(pathlib.Path(name).read_bytes(), filename=name)
+          print('Python syntax checked:', len(list(filter(None, paths))))
+          PY
+      - name: Check tracked JavaScript syntax
+        run: |
+          git ls-files -z '*.js' | while IFS= read -r -d '' file; do
+            node --input-type=module --check < "$file" || exit 1
+          done
