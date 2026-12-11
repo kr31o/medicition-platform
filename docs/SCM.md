@@ -1,16 +1,16 @@
 # Software Configuration Management (SCM)
 
 ## Repository and provenance
-This repository is a local import of the supplied Medication and Pharmacy Management graduation project. The baseline tag `baseline-import` identifies the imported source snapshot. Repository preparation commits record actual setup work; they do not reconstruct earlier development history or attribute past commits to students. The team reports prior use of Git, but the original repository/history was not available. No GitHub remote, hosted permissions or automated checks have been verified at preparation time.
+This repository is a local import of the supplied Medication and Pharmacy Management graduation project. The baseline tag `baseline-import` identifies the imported source snapshot. Repository preparation commits record actual setup work; they do not reconstruct earlier development history or attribute past commits to students. The team reports prior use of Git, but the original repository/history was not available. The public remote `https://github.com/kr31o/medicition-platform` was verified before publication; the owner has push/admin access. The other members had read access at that check. The owner confirmed permission to publish the supplied project data. Source validation is configured, but hosted execution is not yet verified.
 
 ## Team responsibility and initial branches
 The following assignments were confirmed by the project team. Branches are starting points for future changes, not evidence of earlier contributions.
 
 | Team member | Responsibilities | Initial branches |
 |---|---|---|
-| Abdulkarim Mustafa Salaymeh (عبدالكريم مصطفى سلايمة) | Auth Service, Medication Service, database schemas and data | `feature/auth`, `feature/medication`, `chore/database` |
-| Ali Qasem Al-Obaid (علي قاسم العبيد) | Pharmacy Service, Notification Service, report | `feature/pharmacy`, `feature/notification`, `docs/report` |
-| Mohammad Ibrahim Al-Saeed (محمد ابراهيم السعيد) | Health Service, Order Service, frontend, API integration, seminars | `feature/health`, `feature/order`, `feature/frontend` |
+| @kr31o — Abdulkarim Mustafa Salaymeh (عبدالكريم مصطفى سلايمة) | Auth Service, Medication Service, database schemas and data | `feature/auth`, `feature/medication`, `chore/database` |
+| @ali556o — Ali Qasem Al-Obaid (علي قاسم العبيد) | Pharmacy Service, Notification Service, report | `feature/pharmacy`, `feature/notification`, `docs/report` |
+| @qpdb2003-eng — Mohammad Ibrahim Al-Saeed (محمد ابراهيم السعيد) | Health Service, Order Service, frontend, API integration, seminars | `feature/health`, `feature/order`, `feature/frontend` |
 
 ## Proposed workflow
 - `main` contains the shared baseline. Create short-lived task branches from an updated `main`; the initial service branches are available for onboarding.
@@ -21,20 +21,19 @@ The following assignments were confirmed by the project team. Branches are start
 - Do not commit credentials, private signing keys, real patient data, uploaded prescriptions, or runtime logs. Review dataset redistribution rights and third-party asset licenses before sharing externally.
 
 ## Publish to GitHub
-Create an empty private repository named `medication-platform` in the team's chosen owner account. Do not initialize with README, license or gitignore because this local repository already has a history. Authenticate using Git Credential Manager, GitHub CLI or SSH; never share passwords, personal access tokens, or private SSH keys in chat.
+The target is the existing public repository `kr31o/medicition-platform` (exact spelling). Keep the original local history and do not force-push. Authenticate on the owner's computer using Git Credential Manager; never share passwords, personal access tokens, or private SSH keys in chat.
 
 ```powershell
 git status
 git log --oneline --decorate --all
 git branch --list
 git fsck --full
-git remote add origin https://github.com/OWNER/medication-platform.git
 git push -u origin main
 git push origin --all
 git push origin --tags
 ```
 
-Replace `OWNER` with the actual GitHub username or organization. Invite the other two members via repository settings. Set the default branch to `main` and configure permissions and review rules. Verify the remote branches and tag after publishing. A `CODEOWNERS` file can be added after the GitHub usernames and eligible permissions are confirmed.
+The remote origin is configured locally. Invite `ali556o` and `qpdb2003-eng` through repository settings, grant write access, and verify acceptance. CODEOWNERS records intended owners; GitHub enforces ownership only for eligible collaborators. Configure a main-branch rule requiring peer review where supported, after validating the first push. The Source validation workflow checks syntax, not runtime behavior. The three open onboarding/review tasks are [#1](https://github.com/kr31o/medicition-platform/issues/1), [#2](https://github.com/kr31o/medicition-platform/issues/2), and [#3](https://github.com/kr31o/medicition-platform/issues/3).
 
 ## Report evidence
 Record the actual repository URL (private if appropriate), the baseline hash, current branches, genuine commits, and screenshots or command outputs captured after publication. Distinguish the historical use of Git reported by the team from the newly established repository and proposed future review workflow.
