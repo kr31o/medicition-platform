@@ -1,16 +1,17 @@
-# أسرار وإعدادات محلية
 .env
 .env.*
 !.env.example
 *.local
 
-# مفاتيح JWT المحلية
-services/auth-service/keys/*.pem
-
-# ملفات وقت التشغيل: السجلات، ووثائق الصيدليات المرفوعة
+backend/auth/keys/
+services/auth-service/keys/
+*.pem
 var/
 
-# Python
+uploads/
+first/.pending.env
+first/.transfer.env
+
 .venv/
 venv/
 __pycache__/

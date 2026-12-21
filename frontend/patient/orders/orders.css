@@ -1,0 +1,9 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+@import "../../shared/styles/order-list.css";
+
+@media (max-width: 420px) {
+  .page-head__actions .btn {
+    padding-inline: 10px;
+  }
+}

@@ -1,0 +1,200 @@
+import { medications } from "/api/shared/medications.js";
+import { $, $$, cx, debounce, html, nextElementId, render } from "./dom-helpers.js";
+import { icon } from "./icons.js";
+import { dosageForm, medicationCategory } from "./arabic-labels.js";
+import { iconButton } from "./ui-components.js";
+
+export const medicationLabel = (m) => `⁨${m.brand_name} ${m.strength}⁩ — ${dosageForm[m.dosage_form] ?? m.dosage_form}`;
+
+const CATEGORY_ICONS = {
+  ANALGESIC: "pill",
+  ANTIBIOTIC: "bug",
+  CARDIOVASCULAR: "heart_pulse",
+  DIABETES: "droplet",
+  RESPIRATORY: "wind",
+  GASTROINTESTINAL: "utensils",
+  ALLERGY: "flower_2",
+  VITAMINS: "citrus",
+  DERMATOLOGY: "hand",
+  NEUROLOGY: "brain",
+  HORMONAL: "activity",
+  EYE_ENT: "eye",
+  MUSCULOSKELETAL: "bone",
+  OTHER: "package",
+};
+
+export const CATEGORY_OPTIONS = Object.entries(medicationCategory).map(([value, label]) => ({ value, label }));
+
+export const categoryIcon = (category, size = 16) => icon(CATEGORY_ICONS[category] ?? "package", size);
+
+export const categoryBadge = (category) =>
+  html`<span class="cat-badge">${categoryIcon(category, 14)}${medicationCategory[category] ?? medicationCategory.OTHER}</span>`;
+
+export function renderCategoryChips(container, { value, counts = {}, label = "التصنيف" }, onChange) {
+  const shown = Object.keys(medicationCategory).filter((category) => (counts[category] ?? 0) > 0 || category === value);
+  const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
+  const chip = (key, text, n, mark) =>
+    html`<button type="button" class="${cx("chip-toggle chip-toggle--cat", value === key && "is-active")}" aria-pressed="${value === key}" data-category="${key}">
+      ${mark}<span>${text}</span><span class="chip-toggle__count num">${n}</span>
+    </button>`;
+  render(
+    container,
+    html`<div class="chip-row" role="group" aria-label="${label}">
+      ${chip("", "الكل", total, "")}
+      ${shown.map((category) => chip(category, medicationCategory[category], counts[category] ?? 0, categoryIcon(category)))}
+    </div>`,
+  );
+  $$("[data-category]", container).forEach((el) => el.addEventListener("click", () => onChange(el.dataset.category)));
+}
+
+export function withAlternatives(items, { max = 4, expanded = new Set() } = {}) {
+  const seen = new Set(items.map((m) => m.id));
+  const rows = [];
+  for (const m of items) {
+    rows.push({ medication: m, of: null });
+    const fresh = (m.alternatives ?? []).filter((alt) => !seen.has(alt.id));
+    fresh.forEach((alt) => seen.add(alt.id));
+    const limit = expanded.has(m.id) ? fresh.length : max;
+    fresh.slice(0, limit).forEach((alt) => rows.push({ medication: alt, of: m }));
+    if (fresh.length > limit) rows.push({ more: fresh.length - limit, of: m });
+  }
+  return rows;
+}
+
+export const alternativeOf = (of) =>
+  html`<span class="alt-of">${icon("corner_down_left", 14)}بديل لـ <bdi>${of.brand_name} ${of.strength}</bdi></span>`;
+
+export function createMedicationPicker(container, { label, placeholder, value = null, keepEmpty = false, onSelect, exclude = () => new Set(), hint = "" }) {
+  let picked = value;
+  let options = [];
+  let active = 0;
+  let open = false;
+  let requestNumber = 0;
+  const id = nextElementId("picker");
+
+  function showPicked() {
+    render(
+      container,
+      html`<div class="field"><span class="field__label">${label}</span>
+        <div class="combo__picked"><span>${medicationLabel(picked)}</span>${iconButton("x", "تغيير الدواء", { action: "unpick" })}</div>
+      </div>`,
+    );
+    $("[data-action=unpick]", container).addEventListener("click", () => {
+      picked = null;
+      onSelect(null);
+      showInput();
+      $("input", container).focus();
+    });
+  }
+
+  function choose(medication) {
+    requestNumber++;
+    open = false;
+    if (keepEmpty) {
+      const input = $("input", container);
+      input.value = "";
+      input.setAttribute("aria-expanded", "false");
+      drawList();
+      onSelect(medication);
+      return;
+    }
+    picked = medication;
+    onSelect(medication);
+    showPicked();
+  }
+
+  function drawList(state = "ready") {
+    const list = $(".combo__list", container);
+    if (!open) {
+      list.hidden = true;
+      return;
+    }
+    list.hidden = false;
+    if (state === "loading") return render(list, html`<div class="combo__empty">جارٍ البحث…</div>`);
+    if (options.length === 0) return render(list, html`<div class="combo__empty">لا نتائج</div>`);
+    render(
+      list,
+      options.map(
+        (m, index) => html`<button type="button" role="option" aria-selected="${index === active}" class="${cx("combo__option", index === active && "is-active")}" data-index="${index}">
+          <span class="semi">${medicationLabel(m)}</span>
+          <span class="tiny muted block">${[m.generic_name, m.manufacturer].filter(Boolean).join(" · ")}</span>
+        </button>`,
+      ),
+    );
+    $$("[data-index]", list).forEach((el) => el.addEventListener("click", () => choose(options[Number(el.dataset.index)])));
+  }
+
+  async function search(text) {
+    const currentRequest = ++requestNumber;
+    drawList("loading");
+    try {
+      const page = await medications.search({ q: text || undefined, limit: 20 });
+      if (currentRequest !== requestNumber) return;
+      const skip = exclude();
+      options = page.items.filter((m) => !skip.has(m.id));
+    } catch {
+      if (currentRequest !== requestNumber) return;
+      options = [];
+    }
+    active = 0;
+    drawList();
+  }
+  const searchLater = debounce((text) => {
+    if (open) search(text);
+  }, 300);
+
+  function showInput() {
+    render(
+      container,
+      html`<div class="combo">
+        <div class="field" data-field="medication">
+          <label class="field__label" for="${id}">${label}</label>
+          <div class="field__control field__control--icon">
+            <span class="field__icon">${icon("search")}</span>
+            <input id="${id}" class="input" role="combobox" aria-expanded="false" autocomplete="off" placeholder="${placeholder ?? ""}">
+          </div>
+          <span class="field__hint" data-hint="${hint}">${hint}</span>
+        </div>
+        <div class="combo__list" role="listbox" hidden></div>
+      </div>`,
+    );
+    const input = $("input", container);
+    const openList = () => {
+      if (open) return;
+      open = true;
+      input.setAttribute("aria-expanded", "true");
+      search(input.value.trim());
+    };
+    input.addEventListener("focus", openList);
+    input.addEventListener("input", () => {
+      open = true;
+      input.setAttribute("aria-expanded", "true");
+      requestNumber++;
+      options = [];
+      drawList("loading");
+      searchLater(input.value.trim());
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" && open) {
+        event.preventDefault();
+        active = Math.min(options.length - 1, active + 1);
+        drawList();
+      } else if (event.key === "ArrowUp" && open) {
+        event.preventDefault();
+        active = Math.max(0, active - 1);
+        drawList();
+      } else if (event.key === "Enter" && open && options[active]) {
+        event.preventDefault();
+        choose(options[active]);
+      } else if (event.key === "Escape" && open) {
+        event.stopPropagation();
+        open = false;
+        input.setAttribute("aria-expanded", "false");
+        drawList();
+      }
+    });
+  }
+
+  if (picked) showPicked();
+  else showInput();
+}

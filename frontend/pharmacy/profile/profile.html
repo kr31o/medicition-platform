@@ -1,0 +1,121 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2342">
+  <title>ملف الصيدلية · منصة الأدوية</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/assets/pharmacy/profile/profile.css">
+  <script src="/assets/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/assets/pharmacy/profile/profile.js"></script>
+</head>
+<body class="is-loading">
+  <main class="page">
+    <div id="head"></div>
+    <div id="state"></div>
+
+    <div id="status-alerts" class="section" hidden></div>
+
+    <div id="layout" hidden>
+
+      <div class="card">
+        <div class="card__body stack" id="form">
+          <div class="grid grid--2">
+            <div class="field" data-field="name">
+              <label class="field__label" for="name">اسم الصيدلية<span class="field__req" aria-hidden="true">*</span></label>
+              <div class="field__control"><input id="name" name="name" class="input" required></div>
+              <span class="field__hint" data-hint=""></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="license">رقم الترخيص</label>
+              <div class="field__control"><input id="license" class="input" dir="ltr" placeholder="يظهر بعد إنشاء الملف" disabled readonly></div>
+              <span class="field__hint">يولّده النظام تلقائيًا ولا يُكتب باليد</span>
+            </div>
+          </div>
+          <div class="field" data-field="phone">
+            <label class="field__label" for="phone">هاتف الصيدلية<span class="field__req" aria-hidden="true">*</span></label>
+            <div class="field__control"><input id="phone" name="phone" class="input" dir="ltr" placeholder="+963944000000" required></div>
+            <span class="field__hint" data-hint="بالصيغة الدولية، يبدأ بـ &lrm;+963">بالصيغة الدولية، يبدأ بـ &lrm;+963</span>
+          </div>
+
+          <div id="hours"></div>
+
+          <div class="place-box stack">
+            <div>
+              <h3>مكان الصيدلية</h3>
+              <p class="small soft">لكل صيدلية نقطتها الخاصة على الخريطة، وأنت من يحددها. منها يُحسب بُعد صيدليتك عن كل مريض.</p>
+            </div>
+            <div class="grid grid--2">
+              <div class="field" data-field="city">
+                <label class="field__label" for="city">المدينة أو المنطقة<span class="field__req" aria-hidden="true">*</span></label>
+                <select id="city" name="city" class="input" required></select>
+                <span class="field__hint" id="city-hint" data-hint="تنتقل الخريطة إليها لتحدد نقطتك">تنتقل الخريطة إليها لتحدد نقطتك</span>
+              </div>
+              <div class="field" data-field="address_line">
+                <label class="field__label" for="address_line">العنوان التفصيلي<span class="field__req" aria-hidden="true">*</span></label>
+                <div class="field__control"><input id="address_line" name="address_line" class="input" placeholder="الحي، الشارع، أقرب معلم" required></div>
+                <span class="field__hint" data-hint=""></span>
+              </div>
+            </div>
+
+            <div class="stack stack--md">
+              <div class="between">
+                <h4>نقطة الصيدلية على الخريطة<span class="field__req" aria-hidden="true">*</span></h4>
+                <button type="button" class="btn btn--soft btn--sm" id="locate" title="استعمله وأنت داخل الصيدلية"><i data-icon="locate_fixed" data-size="16"></i>موقعي الآن</button>
+              </div>
+              <div id="point-status"></div>
+              <div id="point-far" hidden></div>
+              <div class="map-box map-box--pick"><div id="map"></div></div>
+              <div class="inline-form">
+                <div class="field" id="paste-field">
+                  <label class="field__label" for="paste">أو الصق إحداثيات الصيدلية أو رابط موقعها</label>
+                  <div class="field__control"><input id="paste" class="input" dir="ltr" placeholder="33.510200, 36.291300"></div>
+                </div>
+                <button type="button" class="btn btn--outline btn--field" id="use-paste" disabled><i data-icon="clipboard_paste"></i>استخدام</button>
+              </div>
+              <p class="tiny muted" id="paste-note">من أي تطبيق خرائط على هاتفك: اضغط مطوّلًا على مكان الصيدلية وانسخ الرقمين، أو انسخ رابط «مشاركة الموقع».</p>
+            </div>
+            <div id="coordinates-error" hidden></div>
+          </div>
+
+          <div class="form-actions"><button type="button" class="btn btn--primary" id="save">إنشاء ملف الصيدلية</button></div>
+        </div>
+      </div>
+
+      <div id="side" hidden>
+        <section class="section">
+          <div class="section__head"><h2>الوثائق</h2></div>
+          <div class="card">
+            <div class="card__body stack">
+              <div class="inline-form">
+                <div class="field">
+                  <label class="field__label" for="document-type">نوع الوثيقة</label>
+                  <select id="document-type" class="input"></select>
+                </div>
+                <button type="button" class="btn btn--outline btn--field" id="upload"><i data-icon="upload"></i>رفع ملف</button>
+                <input type="file" id="file" hidden accept="application/pdf,image/png,image/jpeg">
+              </div>
+              <p class="tiny muted">ملف PDF أو صورة PNG أو JPEG، حتى 5 ميغابايت</p>
+              <div id="documents"></div>
+            </div>
+          </div>
+        </section>
+        <section class="section" id="pharmacists-section">
+          <div class="section__head">
+            <h2>الصيادلة</h2>
+            <button type="button" class="btn btn--soft btn--sm" id="add-pharmacist"><i data-icon="plus" data-size="16"></i>إضافة صيدلي</button>
+          </div>
+          <div class="card" id="pharmacists"></div>
+        </section>
+        <section class="section">
+          <div class="section__head"><h2>سجل الحالة</h2></div>
+          <div class="card"><div class="card__body" id="history"></div></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

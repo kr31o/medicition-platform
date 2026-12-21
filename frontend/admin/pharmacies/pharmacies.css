@@ -1,0 +1,10 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+
+.table tr.is-clickable:focus-visible {
+  background: var(--brand-50);
+}
+.table .cell-main {
+  color: var(--brand-700);
+  overflow-wrap: anywhere;
+}

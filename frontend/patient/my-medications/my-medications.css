@@ -1,0 +1,113 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+
+.qty {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--brand-700);
+}
+
+.master-detail {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.master-detail > * {
+  min-width: 0;
+}
+.master-detail__list {
+  position: sticky;
+  top: calc(var(--topbar-h) + 16px);
+}
+.master-detail .back-link {
+  display: none;
+}
+.master-detail.is-empty {
+  grid-template-columns: minmax(0, 1fr);
+}
+.master-detail.is-empty .master-detail__detail {
+  display: none;
+}
+.med-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  color: inherit;
+  font-weight: inherit;
+  transition: background-color 0.15s;
+}
+.med-row:hover {
+  background: var(--brand-50);
+  text-decoration: none;
+}
+.med-row.is-selected {
+  background: var(--brand-100);
+  box-shadow: inset -3px 0 0 var(--brand-600);
+}
+.med-row.is-dim {
+  opacity: 0.6;
+}
+.med-row:focus-visible {
+  outline-offset: -3px;
+}
+.med-row__badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.detail-head h2 {
+  font-size: 1.35rem;
+}
+.master-detail__detail {
+  container-type: inline-size;
+}
+.detail-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 780px) {
+  .detail-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(250px, 1fr);
+    align-items: start;
+  }
+}
+@media (max-width: 899px) {
+  .master-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .master-detail__list {
+    position: static;
+  }
+  .master-detail.has-detail .master-detail__list,
+  .master-detail:not(.has-detail) .master-detail__detail {
+    display: none;
+  }
+  .master-detail .back-link {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .detail-head .cluster {
+    width: 100%;
+  }
+  .detail-grid .qty {
+    font-size: 1.75rem;
+    overflow-wrap: anywhere;
+  }
+}

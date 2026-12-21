@@ -1,0 +1,112 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  padding: 12px;
+  background: var(--scrim);
+  backdrop-filter: blur(2px);
+  animation: fade 0.2s ease-out both;
+}
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  height: 100%;
+
+  margin-inline-start: auto;
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
+  animation: panel-in 0.32s var(--ease) both;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.modal--lg {
+  width: min(880px, 100%);
+}
+
+.modal-backdrop--center {
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal--sm {
+  width: min(440px, 100%);
+  height: auto;
+  max-height: calc(100dvh - 32px);
+  margin: 0;
+  animation: pop-in 0.26s var(--ease) both;
+}
+.modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.modal__head h2 {
+  font-size: 1.15rem;
+}
+.modal__body {
+  flex: 1;
+  min-height: 0;
+  padding: 22px;
+  overflow-y: auto;
+}
+.modal--sm .modal__body {
+  flex: none;
+}
+
+.modal__foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+  background: var(--sunken);
+}
+
+@media (max-width: 560px) {
+  .modal-backdrop,
+  .modal-backdrop--center {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal,
+  .modal--sm,
+  .modal--lg {
+    width: 100%;
+    height: auto;
+    max-height: 92dvh;
+    margin: 0;
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    animation: sheet-in 0.3s var(--ease) both;
+  }
+  .modal__foot {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+  .modal__foot .btn {
+    flex: 1;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}

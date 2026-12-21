@@ -1,0 +1,27 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2342">
+  <title>طلباتي · منصة الأدوية</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/patient/orders/orders.css">
+  <script type="module" src="/assets/patient/orders/orders.js"></script>
+</head>
+<body class="is-loading">
+  <main class="page">
+    <header class="page-head">
+      <div><h1>طلباتي</h1></div>
+      <div class="page-head__actions">
+        <a class="btn btn--outline" href="/patient/search?tab=pharmacies&amp;rx=1"><i data-icon="camera"></i>إرسال وصفة</a>
+        <a class="btn btn--primary" href="/patient/search">طلب جديد</a>
+      </div>
+    </header>
+    <div id="tabs"></div>
+    <div id="list"></div>
+    <div id="pager"></div>
+  </main>
+</body>
+</html>

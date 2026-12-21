@@ -1,0 +1,12 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+@import "../../shared/styles/medication-requests.css";
+
+#type {
+  min-width: 10rem;
+}
+@media (max-width: 560px) {
+  #list .cluster > .btn {
+    flex: 1 1 auto;
+  }
+}

@@ -1,0 +1,160 @@
+.track {
+  position: relative;
+  padding-top: 4px;
+}
+.track__rail {
+  position: absolute;
+  top: 20px;
+
+  inset-inline: calc(50% / var(--stops, 2));
+  height: 10px;
+  border-radius: var(--pill);
+  background: var(--slate-100);
+  overflow: hidden;
+}
+@keyframes meter-grow {
+  from {
+    width: 0;
+  }
+}
+
+.track__fill {
+  width: var(--value, 0%);
+  height: 100%;
+  border-radius: var(--pill);
+  background: var(--brand-600);
+  transition: width 1s var(--ease);
+  animation: meter-grow 1s var(--ease);
+}
+.track__stops {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--stops, 2), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.track__stop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.track__dot {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-3);
+  transition: all 0.4s var(--ease);
+}
+.track__label {
+  padding: 0 2px;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.track__stop.is-done .track__dot {
+  border-color: var(--brand-600);
+  background: var(--brand-600);
+  color: #fff;
+}
+.track__stop.is-current .track__dot {
+  border-color: var(--blue-500);
+  background: var(--blue-100);
+  color: var(--blue-700);
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+.track__stop.is-done .track__label,
+.track__stop.is-current .track__label {
+  color: var(--ink);
+}
+.track.is-ended .track__fill {
+  background: var(--line-strong);
+}
+.track.is-ended .track__stop.is-done .track__dot {
+  border-color: var(--ink-3);
+  background: var(--ink-3);
+}
+.track__ended {
+  margin-top: 16px;
+}
+
+@media (max-width: 560px) {
+  .track__dot {
+    width: 36px;
+    height: 36px;
+  }
+  .track__rail {
+    top: 17px;
+  }
+  .track__label {
+    font-size: 0.7rem;
+  }
+}
+
+.total {
+  color: var(--brand-700);
+  font-size: 1.05rem;
+}
+
+.rx-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--sunken);
+}
+.rx-photo img {
+  display: block;
+  width: 100%;
+  max-height: 560px;
+  object-fit: contain;
+}
+.rx-photo__hint {
+  position: absolute;
+  bottom: 10px;
+  inset-inline-end: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: var(--pill);
+  background: rgba(16, 36, 70, 0.74);
+  color: #fff;
+  font-size: 0.75rem;
+}
+.rx-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dose-plan {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  background: var(--blue-100);
+  color: var(--blue-700);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.dose-plan__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+.missing-list {
+  margin: 6px 0 0;
+  padding-inline-start: 18px;
+}
+.missing-list li {
+  margin: 2px 0;
+}

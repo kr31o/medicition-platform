@@ -1,0 +1,33 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2342">
+  <title>طلبات للإدارة · منصة الأدوية</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/admin/medication-requests/medication-requests.css">
+  <script type="module" src="/assets/admin/medication-requests/medication-requests.js"></script>
+</head>
+<body class="is-loading">
+  <main class="page">
+    <header class="page-head">
+      <div>
+        <h1>طلبات للإدارة</h1>
+        <div class="page-head__sub">بلاغات نقص الأدوية وطلبات إضافة أدوية جديدة. يتلقى صاحب الطلب إشعارًا بردّك.</div>
+      </div>
+      <div class="page-head__actions">
+        <select id="type" class="input" aria-label="نوع الطلب">
+          <option value="">كل الأنواع</option>
+          <option value="SHORTAGE">دواء ناقص</option>
+          <option value="NEW_MEDICATION">دواء جديد</option>
+        </select>
+      </div>
+    </header>
+    <div id="tabs"></div>
+    <div id="list"></div>
+    <div id="pager"></div>
+  </main>
+</body>
+</html>

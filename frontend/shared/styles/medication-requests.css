@@ -1,0 +1,15 @@
+.found-list {
+  margin: 0;
+  padding-inline-start: 20px;
+  font-weight: 600;
+}
+
+#list .result .stack {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 450px) {
+  #list .result .tile {
+    width: 36px;
+    height: 36px;
+  }
+}

@@ -1,0 +1,47 @@
+.alt-of {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 2px;
+  color: var(--blue-700);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.row.is-alt,
+.pick.is-alt {
+  padding-inline-start: 44px;
+  background: var(--sunken);
+}
+.pick.is-alt.is-picked {
+  background: var(--brand-50);
+}
+.alt-more {
+  display: block;
+  width: 100%;
+  padding-block: 8px 10px;
+  padding-inline: 44px 20px;
+  border: 0;
+  background: var(--sunken);
+  color: var(--blue-700);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+.alt-more:hover {
+  text-decoration: underline;
+}
+@media (max-width: 560px) {
+
+  .result__category {
+    display: none;
+  }
+  .row.is-alt,
+  .pick.is-alt {
+    padding-inline-start: 28px;
+  }
+  .alt-more {
+    padding-inline: 28px 16px;
+  }
+}

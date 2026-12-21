@@ -1,0 +1,146 @@
+.map {
+  height: 100%;
+  width: 100%;
+  min-height: 240px;
+  border-radius: inherit;
+  z-index: 0;
+}
+.map-pin {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  background: var(--brand-600);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  transform: rotate(-45deg);
+}
+.map-pin span {
+  transform: rotate(45deg);
+  font:
+    700 13px/1 system-ui,
+    sans-serif;
+}
+.map-pin--center {
+  background: var(--violet-500);
+}
+.map-pin--dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  transform: none;
+}
+
+.whereami {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid #d9d2f2;
+  background: var(--violet-100);
+}
+
+.whereami__pin {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-inline: 3px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--violet-500);
+  box-shadow: 0 0 0 2px var(--violet-500);
+}
+
+.whereami__text {
+  display: flex;
+  flex: 1 1 210px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.whereami__title {
+  font-weight: 700;
+}
+.whereami__detail {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.whereami--approx,
+.whereami--none {
+  border-color: #ecd9a6;
+  background: var(--amber-100);
+}
+
+.whereami--none .whereami__pin {
+  border: 2px dashed var(--amber-700);
+  background: transparent;
+  box-shadow: none;
+}
+.whereami--busy .whereami__pin {
+  animation: whereami-pulse 1.4s ease-out infinite;
+}
+@keyframes whereami-pulse {
+  from {
+    box-shadow: 0 0 0 2px var(--violet-500), 0 0 0 2px rgba(124, 92, 230, 0.45);
+  }
+  to {
+    box-shadow: 0 0 0 2px var(--violet-500), 0 0 0 13px rgba(124, 92, 230, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whereami--busy .whereami__pin {
+    animation: none;
+  }
+}
+.whereami .btn {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+.leaflet-container {
+  font-family: var(--font-body);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: var(--r-md);
+}
+
+.map-wrap {
+  position: relative;
+  height: 100%;
+  border-radius: inherit;
+}
+.map__notice {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 28px;
+  z-index: 500;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-2);
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.map-box {
+  height: 280px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.map-box--pick {
+  height: 340px;
+}
+.map-box--pick .leaflet-container:not([data-blank]) {
+  cursor: crosshair;
+}
+.map-box--pick .leaflet-marker-draggable {
+  cursor: grab;
+}

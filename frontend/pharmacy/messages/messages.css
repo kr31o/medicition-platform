@@ -1,0 +1,7 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+@import "../../shared/styles/messages.css";
+
+#messages .chat__head {
+  flex-wrap: wrap;
+}

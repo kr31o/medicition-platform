@@ -1,0 +1,30 @@
+@import "./controls/buttons.css";
+@import "./controls/fields.css";
+@import "./controls/choices.css";
+
+@media (max-width: 560px) {
+  .btn {
+    padding-inline: 16px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .btn--sm {
+    padding-inline: 12px;
+  }
+  .input--sm {
+    font-size: 1rem;
+  }
+  .segmented__item {
+    padding-inline: 12px;
+  }
+}
+@media (pointer: coarse) {
+  .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .btn--sm, .segmented__item, .tab {
+    min-height: 44px;
+  }
+}

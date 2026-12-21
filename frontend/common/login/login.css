@@ -1,0 +1,8 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+@import "../../shared/styles/account-access.css";
+
+.suspended-reason {
+  display: block;
+  margin-top: 4px;
+}

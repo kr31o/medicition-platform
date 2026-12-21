@@ -1,0 +1,41 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2342">
+  <title>الرئيسية · منصة الأدوية</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/patient/dashboard/dashboard.css">
+  <script type="module" src="/assets/patient/dashboard/dashboard.js"></script>
+</head>
+<body class="is-loading">
+  <main class="page">
+    <header class="page-head">
+      <div>
+        <h1 id="greeting">أهلًا بك</h1>
+        <div class="page-head__sub">سجّل كل جرعة في وقتها: «أخذتها» أو «تركتها»</div>
+      </div>
+    </header>
+
+    <div id="alerts" class="stack stack--sm section" hidden></div>
+
+    <div class="card section">
+      <div class="card__body">
+        <div class="day-nav">
+          <button type="button" class="icon-btn" id="previous" aria-label="اليوم السابق" title="اليوم السابق"><i data-icon="chevron_right" data-size="22"></i></button>
+          <div class="day-nav__label" id="day-label"></div>
+          <button type="button" class="icon-btn" id="next" aria-label="اليوم التالي" title="اليوم التالي"><i data-icon="chevron_left" data-size="22"></i></button>
+        </div>
+        <div id="doses"></div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="section__head"><h2>آخر ما سُجّل</h2></div>
+      <div class="card" id="history"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,17 +1,15 @@
-# Intended owners; GitHub requires explicit write access for code owners.
-# Owner: Abdulkarim Mustafa Salaymeh
 * @kr31o
-/services/auth-service/ @kr31o
-/services/medication-service/ @kr31o
-/db/ @kr31o
-/packages/platform/ @kr31o
-# Ali Qasem Al-Obaid
-/services/pharmacy-service/ @ali556o
-/services/notification-service/ @ali556o
+/backend/auth/ @kr31o
+/backend/medication/ @kr31o
+/database/ @kr31o
+/backend/shared/ @kr31o
+/backend/pharmacy/ @ali556o
+/backend/notification/ @ali556o
 /docs/ @ali556o
-# Mohammad Ibrahim Al-Saeed
-/services/health-service/ @qpdb2003-eng
-/services/order-service/ @qpdb2003-eng
+/docs/medications_sources.csv @kr31o
+/backend/health/ @qpdb2003-eng
+/backend/orders/ @qpdb2003-eng
 /frontend/ @qpdb2003-eng
-/scripts/web.py @qpdb2003-eng
+/api/ @qpdb2003-eng
+/backend/gateway.py @qpdb2003-eng
 /.github/ @kr31o

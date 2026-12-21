@@ -1,0 +1,152 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+
+.blister {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+
+  background: repeating-linear-gradient(135deg, #e6ebf2 0 7px, #f4f6fa 7px 14px);
+}
+.blister__cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(circle at 34% 28%, #fff 0%, #e3e9f2 72%);
+  box-shadow:
+    inset 0 -3px 5px rgba(16, 36, 70, 0.12),
+    0 1px 2px rgba(16, 36, 70, 0.12);
+  transition: background 0.3s;
+}
+.blister__cell svg {
+  stroke-width: 3;
+}
+.blister__pill {
+  width: 26px;
+  height: 12px;
+  border-radius: var(--pill);
+  background: linear-gradient(90deg, var(--brand-600) 50%, #fff 50%);
+  box-shadow: 0 2px 3px rgba(16, 36, 70, 0.25);
+  transform: rotate(-35deg);
+}
+.blister__cell.is-DUE {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+.blister__cell.is-DUE .blister__pill {
+  background: linear-gradient(90deg, var(--blue-500) 50%, #fff 50%);
+}
+.blister__cell.is-OVERDUE .blister__pill {
+  background: linear-gradient(90deg, var(--amber-500) 50%, #fff 50%);
+}
+
+.blister__cell.is-TAKEN {
+  background: var(--green-600);
+  box-shadow: none;
+}
+.blister__cell.is-MISSED {
+  background: var(--coral-100);
+  color: var(--coral-600);
+  box-shadow: inset 0 0 0 2px #f3b6ad;
+}
+.blister__cell.is-SKIPPED {
+  background: transparent;
+  color: var(--ink-3);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+
+.dose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.dose:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+.dose:first-child {
+  padding-top: 2px;
+}
+.dose__bubble {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--slate-100);
+  color: var(--ink-3);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.dose.is-DUE .dose__bubble {
+  background: var(--blue-100);
+  color: var(--blue-700);
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+.dose.is-OVERDUE .dose__bubble {
+  background: var(--amber-100);
+  color: var(--amber-700);
+}
+.dose.is-TAKEN .dose__bubble {
+  background: var(--green-600);
+  color: #fff;
+}
+.dose.is-MISSED .dose__bubble {
+  background: var(--coral-100);
+  color: var(--coral-600);
+}
+.dose.just-recorded .dose__bubble {
+  animation: pill-pop 0.5s var(--spring);
+}
+.dose.just-recorded .dose__bubble svg {
+  animation: check-draw 0.45s var(--spring) 0.12s both;
+}
+.dose__time {
+  min-width: 74px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dose__info {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+.dose__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.day-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.day-nav__label {
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .dose__actions {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+  .dose__actions .btn {
+    flex: 1;
+  }
+  .day-nav {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
