@@ -1,0 +1,14 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+@import "../../shared/styles/account-access.css";
+
+#account-type .segmented__item, #channel .segmented__item {
+  flex: 1 1 auto;
+}
+@media (max-width: 420px) {
+  #channel .segmented__item {
+    font-size: 0.82rem;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+}

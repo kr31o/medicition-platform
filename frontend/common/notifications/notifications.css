@@ -1,0 +1,47 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+
+.notif {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: start;
+  overflow-wrap: anywhere;
+  transition: background-color 0.15s;
+}
+.notif:last-child {
+  border-bottom: 0;
+}
+.notif:hover,
+.notif.is-unread {
+  background: var(--brand-50);
+}
+.notif__dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.notif.is-unread .notif__dot {
+  background: var(--brand-600);
+}
+.notif.is-unread.is-high .notif__dot {
+  background: var(--coral-500);
+  animation: unread-pulse 1.6s ease-out infinite;
+}
+
+@keyframes unread-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(214, 87, 74, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(214, 87, 74, 0);
+  }
+}

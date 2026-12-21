@@ -1,0 +1,12 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+@import "../../shared/styles/maps.css";
+
+.map-box--static {
+  height: 220px;
+  margin-top: 16px;
+}
+
+.map-box--static .map {
+  min-height: 0;
+}

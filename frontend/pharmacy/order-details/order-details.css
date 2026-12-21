@@ -1,0 +1,69 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+@import "../../shared/styles/order-details.css";
+@import "../../shared/styles/messages.css";
+@import "../../shared/styles/medicine-alternatives.css";
+
+.dispense-item {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+.dispense-item__head {
+  align-items: flex-start;
+}
+.dispense-item [data-slot="form"][hidden] {
+  display: none;
+}
+
+.quote-results,
+.quote-lines {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.quote-results .row,
+.quote-line {
+  padding: 10px 14px;
+}
+.quote-line {
+  flex-wrap: wrap;
+}
+.quote-line__qty {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 84px;
+}
+.quote-total {
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-strong);
+}
+.chip-removable {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-block: 4px;
+  padding-inline: 12px 6px;
+  border-radius: var(--pill);
+  background: var(--amber-100);
+  color: var(--amber-700);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.chip-removable button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.chip-removable button:hover {
+  background: rgba(138, 82, 0, 0.12);
+}

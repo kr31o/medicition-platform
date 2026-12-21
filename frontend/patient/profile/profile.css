@@ -1,0 +1,10 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+@import "../../shared/styles/medication-requests.css";
+
+#requests .section__head > div {
+  flex: 1 1 18rem;
+}
+#card {
+  scroll-margin-block-start: 12px;
+}

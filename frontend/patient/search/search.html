@@ -1,0 +1,97 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2342">
+  <title>البحث · منصة الأدوية</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/assets/patient/search/search.css">
+  <script src="/assets/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/assets/patient/search/search.js"></script>
+</head>
+<body class="is-loading">
+  <main class="page">
+    <header class="page-head">
+      <div>
+        <h1>البحث</h1>
+        <div class="page-head__sub" id="sub">ابحث عن دوائك فنعرض الصيدليات القريبة التي يتوفر فيها، أو ابحث عن صيدلية بعينها</div>
+      </div>
+    </header>
+    <div id="profile-alert" class="section" hidden></div>
+
+    <div class="segmented section" role="group" aria-label="ابحث عن" id="search-tabs">
+      <button type="button" class="segmented__item is-active" aria-pressed="true" data-value="medications"><i data-icon="pill" data-size="17"></i>دواء</button>
+      <button type="button" class="segmented__item" aria-pressed="false" data-value="pharmacies"><i data-icon="store" data-size="17"></i>صيدلية</button>
+    </div>
+
+    <div id="tab-medications">
+
+      <div class="card" id="catalog">
+        <div class="search-box stack">
+          <div class="field">
+            <div class="field__control field__control--icon">
+              <span class="field__icon"><i data-icon="search" data-size="22"></i></span>
+              <input id="q" class="input input--hero" type="search" role="combobox" aria-label="اسم الدواء" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" aria-haspopup="listbox" placeholder="اكتب اسم الدواء أو مادته الفعالة" autocomplete="off" autofocus>
+              <div id="suggestions" class="medication-search__suggestions" hidden></div>
+            </div>
+          </div>
+          <div id="chips"></div>
+        </div>
+        <div id="results"></div>
+      </div>
+
+      <div class="split split--even" id="nearby" hidden>
+        <div class="stack">
+          <div class="card">
+            <div class="card__body stack">
+              <div class="between between--top">
+                <div class="result">
+                  <span class="tile"><i data-icon="pill" data-size="20"></i></span>
+                  <div>
+                    <h3 id="medication-name"></h3>
+                    <div class="small muted" id="medication-meta"></div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn--soft btn--sm" id="change">تغيير الدواء</button>
+              </div>
+              <div id="whereami"></div>
+              <div id="quantity"></div>
+            </div>
+          </div>
+          <div id="pharmacies" class="stack"></div>
+          <div id="alternatives"></div>
+        </div>
+        <div>
+          <div class="card map-card"><div id="map"></div></div>
+          <p class="tiny muted map-note" id="map-note"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-pharmacies" hidden>
+      <div class="card section">
+        <div class="search-box stack">
+          <div id="dir-whereami"></div>
+          <div class="field">
+            <label class="field__label" for="dir-q">ابحث عن صيدلية</label>
+            <div class="field__control field__control--icon">
+              <span class="field__icon"><i data-icon="search"></i></span>
+              <input id="dir-q" class="input" placeholder="اسم الصيدلية أو المدينة أو الحي" autocomplete="off">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="split split--even">
+        <div class="stack" id="dir-list"></div>
+        <div>
+          <div class="card map-card"><div id="dir-map"></div></div>
+          <p class="tiny muted map-note" id="dir-map-note"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

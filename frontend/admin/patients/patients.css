@@ -1,0 +1,17 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+
+.reason-line {
+  display: block;
+  margin-top: 4px;
+  max-width: 34ch;
+}
+
+@media (max-width: 640px) {
+  .table--stack td:has(.reason-line) {
+    flex-wrap: wrap;
+  }
+  .reason-line {
+    flex-basis: 100%;
+  }
+}

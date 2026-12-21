@@ -1,0 +1,7 @@
+@import "../../shared/styles/theme.css";
+@import "../../shared/styles/components/feedback.css";
+
+.loading {
+  min-height: 100vh;
+  justify-content: center;
+}

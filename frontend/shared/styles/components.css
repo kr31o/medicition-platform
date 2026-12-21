@@ -1,0 +1,53 @@
+@import "./theme.css";
+@import "./buttons-and-fields.css";
+@import "./components/cards-and-sections.css";
+@import "./components/badges-and-alerts.css";
+@import "./components/dialogs.css";
+@import "./components/tabs-and-tables.css";
+@import "./components/feedback.css";
+@import "./components/search-and-stock.css";
+
+.result > :not(.tile) {
+  min-width: 0;
+}
+.card__head, .section__head, .inline-form {
+  flex-wrap: wrap;
+}
+.inline-form .field {
+  flex-basis: 10rem;
+}
+.card--link:focus-visible {
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .card__body, .modal__body {
+    padding: 16px;
+  }
+  .card__head, .row, .modal__head, .modal__foot {
+    padding-inline: 16px;
+  }
+  .table--stack td {
+    overflow-wrap: anywhere;
+  }
+  .table--stack td[data-label] > * {
+    min-width: 0;
+  }
+  .form-actions {
+    margin: 6px -16px -16px;
+    padding-inline: 16px;
+  }
+  .form-actions .btn {
+    flex: 1 1 auto;
+  }
+  .result {
+    gap: 10px;
+  }
+  .kv {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .doc {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2342">
+  <title>الأدوية · منصة الأدوية</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/admin/medication-catalog/medication-catalog.css">
+  <script type="module" src="/assets/admin/medication-catalog/medication-catalog.js"></script>
+</head>
+<body class="is-loading">
+  <main class="page">
+    <header class="page-head">
+      <div>
+        <h1>الأدوية</h1>
+        <div class="page-head__sub">قائمة الأدوية ومخزون الإدارة الذي تضيف منه الصيدليات</div>
+      </div>
+      <div class="page-head__actions">
+        <button type="button" class="btn btn--primary" id="add"><i data-icon="plus"></i>دواء جديد</button>
+      </div>
+    </header>
+    <div id="tabs"></div>
+    <div class="card">
+      <div class="toolbar">
+        <div class="field">
+          <div class="field__control field__control--icon">
+            <span class="field__icon"><i data-icon="search"></i></span>
+            <input id="q" class="input input--sm input--search" aria-label="بحث في الأدوية" placeholder="الاسم التجاري أو المادة الفعالة أو الشركة" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <select id="category" class="input input--sm" aria-label="التصنيف"></select>
+        </div>
+      </div>
+      <div id="list"></div>
+      <div id="pager"></div>
+    </div>
+  </main>
+</body>
+</html>

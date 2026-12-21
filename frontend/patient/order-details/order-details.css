@@ -1,0 +1,9 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+@import "../../shared/styles/order-details.css";
+@import "../../shared/styles/messages.css";
+
+.quote-decision {
+  border-top: 1px solid var(--line);
+  background: var(--violet-100);
+}

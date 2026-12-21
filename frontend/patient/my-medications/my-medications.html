@@ -1,0 +1,31 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2342">
+  <title>أدويتي · منصة الأدوية</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/patient/my-medications/my-medications.css">
+  <script type="module" src="/assets/patient/my-medications/my-medications.js"></script>
+</head>
+<body class="is-loading">
+  <main class="page">
+    <header class="page-head">
+      <div>
+        <h1>أدويتي</h1>
+        <div class="page-head__sub">تابع الكميات المتبقية وراجع مواعيد الصيدلية. لن تبدأ التذكيرات المقترحة إلا بموافقتك.</div>
+      </div>
+    </header>
+    <div class="master-detail" id="layout">
+      <div class="master-detail__list" id="list"></div>
+      <section class="master-detail__detail" id="detail" aria-live="polite">
+        <a class="back-link" href="/patient/medications" id="back"><i data-icon="chevron_right"></i>كل أدويتي</a>
+        <div id="head"></div>
+        <div id="medication"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

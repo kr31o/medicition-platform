@@ -1,0 +1,10 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+@import "../../shared/styles/order-list.css";
+
+.note-text {
+  color: var(--violet-700);
+}
+.order-card__side {
+  align-items: flex-end;
+}

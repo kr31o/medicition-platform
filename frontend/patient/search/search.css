@@ -1,0 +1,145 @@
+@import "../../shared/styles/components.css";
+@import "../../shared/styles/navigation.css";
+@import "../../shared/styles/maps.css";
+@import "../../shared/styles/pharmacy-offers.css";
+@import "../../shared/styles/medicine-alternatives.css";
+
+#catalog {
+  overflow: visible;
+}
+#catalog .search-box {
+  position: relative;
+}
+.medication-search__suggestions {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  inset-inline: 0;
+  max-height: min(55vh, 430px);
+  overflow-y: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: 0 14px 32px rgba(10, 35, 66, 0.18);
+}
+.medication-search__suggestions[hidden] {
+  display: none;
+}
+.medication-search__option.is-active,
+.medication-search__option[aria-selected="true"] {
+  background: var(--brand-50);
+}
+.medication-search__title {
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.map-card {
+  position: sticky;
+  top: calc(var(--topbar-h) + 12px);
+  height: calc(100vh - var(--topbar-h) - 70px);
+  min-height: 360px;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .map-card {
+    position: static;
+    height: 340px;
+  }
+}
+
+.pharmacy-card__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 18px 12px;
+  border: 0;
+  background: none;
+  text-align: start;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  transition: background-color 0.15s;
+}
+.pharmacy-card__top:hover {
+  background: var(--brand-50);
+}
+.rank {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--brand-600);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.pharmacy-card__foot {
+  padding: 0 18px 16px;
+}
+.meta-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+
+.pharmacy-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.pharmacy-card__foot--actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pharmacy-card__foot--actions > :first-child {
+  flex: 1;
+}
+
+.card.is-nearest {
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 1px var(--brand-600), var(--shadow-1);
+}
+.card.is-nearest .rank {
+  background: var(--amber-500);
+  color: #fff;
+}
+.pharmacy-card__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.map-note {
+  margin-top: 8px;
+}
+
+@media (max-width: 560px) {
+  #nearby .between, .pharmacy-card__foot--actions {
+    flex-wrap: wrap;
+  }
+  .pharmacy-card__top {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+  .pharmacy-card__top .grow {
+    overflow-wrap: anywhere;
+  }
+  .pharmacy-line {
+    flex-wrap: wrap;
+  }
+  #search-tabs {
+    display: flex;
+  }
+  #search-tabs .segmented__item {
+    flex: 1;
+  }
+}

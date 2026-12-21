@@ -1,0 +1,162 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.field__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.field__req {
+  color: var(--coral-600);
+  margin-inline-start: 3px;
+}
+.field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input {
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s,
+    background-color 0.18s;
+}
+.input::placeholder {
+  color: var(--ink-3);
+}
+.input:hover:not(:disabled) {
+  border-color: var(--brand-300);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--brand-600);
+  box-shadow: var(--ring);
+}
+.input:disabled {
+  background: var(--sunken);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+textarea.input {
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.6;
+}
+select.input {
+  appearance: none;
+  padding-inline-end: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234a5a70' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 14px center;
+}
+.input--sm {
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 0.925rem;
+}
+.input[dir="ltr"] {
+  text-align: left;
+}
+
+.field__icon {
+  position: absolute;
+  right: 14px;
+  color: var(--ink-3);
+  pointer-events: none;
+  display: grid;
+}
+.field__control--icon .input {
+  padding-right: 44px;
+}
+
+.field__suffix {
+  position: absolute;
+  left: 4px;
+}
+.field__control--suffix .input {
+  padding-left: 46px;
+}
+.field__hint {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  min-height: 1.1em;
+}
+
+.field__hint:empty {
+  display: none;
+}
+.field.has-error .input {
+  border-color: var(--coral-500);
+}
+.field.has-error .input:focus {
+  box-shadow: 0 0 0 3px rgba(214, 87, 74, 0.2);
+}
+.field.has-error .field__hint {
+  color: var(--coral-700);
+}
+.input--hero {
+  min-height: 56px;
+  font-size: 1.05rem;
+}
+
+.stepper {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+  min-height: 48px;
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.stepper:focus-within {
+  border-color: var(--brand-600);
+  box-shadow: var(--ring);
+}
+.stepper input {
+  width: 100%;
+  min-width: 44px;
+  border: 0;
+  background: none;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+.stepper input:focus {
+  outline: none;
+}
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--sunken);
+  color: var(--brand-700);
+  transition: background-color 0.18s;
+}
+.stepper button:hover:not(:disabled) {
+  background: var(--brand-100);
+}
+.stepper button:disabled {
+  color: var(--line-strong);
+  cursor: not-allowed;
+}
