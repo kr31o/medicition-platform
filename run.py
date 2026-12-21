@@ -14,8 +14,10 @@ def main():
 
     from backend.runtime import check_processes, running_services
 
-    with running_services() as (url, processes):
-        print(url, flush=True)
+    with running_services() as (ports, processes):
+        for name, port in ports.items():
+            address = f"http://127.0.0.1:{port}" if name == "web" else port
+            print(f"{name:<14} {address}", flush=True)
         while True:
             time.sleep(1)
             check_processes(processes)

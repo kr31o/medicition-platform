@@ -143,7 +143,7 @@ def running_services():
         workers = start_workers(processes, stop, services_ready)
         wait_until_ready(ports, processes, workers)
         services_ready.set()
-        yield f"http://127.0.0.1:{ports['web']}", processes
+        yield ports, processes
     finally:
         signal.signal(signal.SIGTERM, previous_handler)
         stop_services(processes, stop, services_ready)
